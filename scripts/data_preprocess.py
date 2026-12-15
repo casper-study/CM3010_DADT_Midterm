@@ -99,6 +99,10 @@ def _formalize(df: pd.DataFrame) -> pd.DataFrame:
     for col in cols:
         df_new[col] = pd.to_datetime(df_new[col], format="%d/%m/%Y", errors="raise")
     
+    # Set build dates which start is larger than end to NA
+    condition = df_new["Build Start"] > df_new["Build End"]
+    df_new.loc[condition, ["Build Start", "Build End"]] = pd.NA
+    
     # Integer
     df_new["Vehicle Numbers"] = pd.to_numeric(df_new["Vehicle Numbers"], errors="raise").astype("Int64")
     
