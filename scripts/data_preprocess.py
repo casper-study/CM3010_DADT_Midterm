@@ -89,10 +89,10 @@ def _formalize(df: pd.DataFrame) -> pd.DataFrame:
     # Date
     cols = ["Launch Date", "Build Start", "Build End"]
     for col in cols:
-        pd.to_datetime(df_new[col], format="%y/%m/%d", errors="raise")
+        df_new[col] = pd.to_datetime(df_new[col], format="%d/%m/%Y", errors="raise")
     
     # Integer
-    pd.to_numeric(df_new["Vehicle Numbers"], errors="raise").astype("Int64")
+    df_new["Vehicle Numbers"] = pd.to_numeric(df_new["Vehicle Numbers"], errors="raise").astype("Int64")
     
     return df_new
 
