@@ -21,6 +21,14 @@ def _read_and_validate(path: Path) -> pd.DataFrame:
     # Validate guesses
     # "Recalls Model Information" and "Model" are always same value
     assert (df["Recalls Model Information"].fillna("") == df["Model"].fillna("")).all()
+    
+    # Validate existing vehicle type code from official documentation and Add type codes as a new column
+    # "R", "RM", "RSPV", "RCOMP", "RPT", "RTW", "RCT", "RPC"
+    types = ["R", "RM", "RSPV", "RCOMP", "RPT", "RTW", "RCT", "RPC"]
+    codes = [v[0] for v in df["Recalls Number"].str.split("/").values]
+    for c in codes:
+        assert c in types
+    df["Type Code"] = pd.Series(codes)
 
     return df.drop(columns=["VIN Start", "Vin End", "Recalls Model Information"])
 
