@@ -83,8 +83,22 @@ def _sanitize(df: pd.DataFrame) -> pd.DataFrame:
     
     return df_new.drop_duplicates().reset_index(drop=True)
 
+def _formalize(df: pd.DataFrame) -> pd.DataFrame:
+    df_new = df.copy()
+    
+    # Date
+    cols = ["Launch Date", "Build Start", "Build End"]
+    for col in cols:
+        pd.to_datetime(df_new[col], format="%y/%m/%d", errors="raise")
+    
+    # Integer
+    pd.to_numeric(df_new["Vehicle Numbers"], errors="raise").astype("Int64")
+    
+    return df_new
+
 if __name__ == "__main__":
     df = _read_and_validate(RAW_PATH)
     df = _fix_legacy_issues(df)
     df = _sanitize(df)
+    df = _formalize(df)
     df.to_csv(OUTPUT_PATH, index=False)
