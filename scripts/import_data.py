@@ -29,13 +29,13 @@ DESCRIPTION = [
 ]
 assert len(CODE) == len(DESCRIPTION)
 type_df = pd.DataFrame({"code": CODE, "description": DESCRIPTION})
-type_df.to_sql(name="Type", con=ENGINE, if_exists="append", index=False, method="multi")
+type_df.to_sql(name="type", con=ENGINE, if_exists="append", index=False, method="multi")
 
 # Make
 df["make"] = df["make"].str.upper()
 make_df = df[["make"]].drop_duplicates().rename(columns={"make": "name"})
 make_df.to_sql(
-    name="Make",
+    name="make",
     con=ENGINE,
     if_exists="append",
     index=False,
@@ -55,7 +55,7 @@ model_df["make"] = model_df["make"].map(make_map)
 model_df = model_df.rename(columns={"make": "make_id", "model": "name"})
 assert model_df["make_id"].notna().all()
 model_df.to_sql(
-    name="Model",
+    name="model",
     con=ENGINE,
     if_exists="append",
     index=False,
@@ -82,7 +82,7 @@ recall_df = recall_df.rename(
 assert recall_df["make_id"].notna().all()
 assert recall_df["recall_number"].is_unique
 recall_df.to_sql(
-    name="Recall",
+    name="recall",
     con=ENGINE,
     if_exists="append",
     index=False,
@@ -123,7 +123,7 @@ recall_batch_df = recall_batch_df.rename(
     columns={"recalls_number": "recall_number", "vehicle_numbers": "vehicle_number"}
 )
 recall_batch_df.to_sql(
-    name="Recall_Batch",
+    name="recall_batch",
     con=ENGINE,
     if_exists="append",
     index=False,
