@@ -1,3 +1,6 @@
+CREATE DATABASE IF NOT EXISTS recalls_history;
+USE recalls_history;
+
 CREATE TABLE IF NOT EXISTS type(
     code VARCHAR(5) PRIMARY KEY,
     description TEXT NOT NULL
