@@ -14,13 +14,13 @@ ORDER BY concern_count DESC LIMIT 10;
 SELECT 
     type.code,
     COUNT(recall.recall_number) AS amount,
-    type.description AS type_count
+    type.description
 FROM type
 LEFT JOIN recall ON type.code = recall.type
 GROUP BY 
     type.code,
     type.description
-ORDER BY type_count DESC;
+ORDER BY amount DESC;
 
 -- Largest affect number of vehicle models
 SELECT 
@@ -60,10 +60,11 @@ GROUP BY
 ORDER BY estimated_vehicles DESC LIMIT 10;
 
 -- Second hand vehicle recall history
--- In this show cases, I assumed I am searching a Ford Fiesta from 2018
+-- In this show cases, I assumed I am searching a Ford Fiesta from 2022
 SELECT 
     RB.recall_number,
     M.name,
+    R.launch_date,
     R.concern,
     R.defect,
     R.remedy,
@@ -78,9 +79,11 @@ ON RB.model_id = MO.id
 WHERE (
     M.name LIKE '%FORD%'
     AND MO.name LIKE '%FIESTA%'
-    AND (RB.build_start IS NULL OR RB.build_start <= '2018-12-31')
-    AND (RB.build_end IS NULL OR RB.build_end >= '2018-01-01')
-    AND RB.launch_date >= '2018-01-01'
+    AND (RB.build_start IS NULL OR RB.build_start <= '2022-12-31')
+    AND (
+        (RB.build_end IS NULL AND R.launch_date >= '2022-01-01')
+        OR RB.build_end >= '2022-01-01'
+    )
 );
 
 
